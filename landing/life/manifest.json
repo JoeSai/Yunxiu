@@ -1,0 +1,40 @@
+{
+  "people": [
+    {
+      "id": "fruit",
+      "name": "橘摊 · 阿梨",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 1.63,
+      "pixels": 384,
+      "foot": 400,
+      "seal": "橘",
+      "line": "尝个橘子吧！今早刚从山那头摘的，甜得很。"
+    },
+    {
+      "id": "tea",
+      "name": "茶楼 · 许掌柜",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 1.72,
+      "pixels": 384,
+      "foot": 400,
+      "seal": "茶",
+      "line": "方才有只白鹤，绕着对面药铺飞了好几圈。",
+      "ready_prefix": "茶刚沏好。",
+      "parcel_line": "那只白鹤往山上去了。趁天色还早，快上路吧。"
+    },
+    {
+      "id": "porter",
+      "name": "挑担 · 石川",
+      "cols": 6,
+      "frames": 24,
+      "fps": 12,
+      "metres": 1.73,
+      "pixels": 384,
+      "foot": 400
+    }
+  ]
+}

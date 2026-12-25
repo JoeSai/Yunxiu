@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Landing.gd" id="run"]
+[ext_resource type="ArrayMesh" path="res://meshes/ArhatSpire.res" id="ArhatSpire"]
+[ext_resource type="ArrayMesh" path="res://meshes/PinewoodsReed.res" id="Pinewoods"]
+[ext_resource type="ArrayMesh" path="res://meshes/Ranges.res" id="Ranges"]
+[ext_resource type="ArrayMesh" path="res://meshes/Ridge.res" id="Ridge"]
+[ext_resource type="ArrayMesh" path="res://meshes/Sail0.res" id="Sail0"]
+[ext_resource type="ArrayMesh" path="res://meshes/Sail1.res" id="Sail1"]
+[ext_resource type="ArrayMesh" path="res://meshes/Sail2.res" id="Sail2"]
+[ext_resource type="ArrayMesh" path="res://meshes/Sail3.res" id="Sail3"]
+[ext_resource type="ArrayMesh" path="res://meshes/Sail4.res" id="Sail4"]
+[ext_resource type="ArrayMesh" path="res://meshes/SilverGrass.res" id="SilverGrass"]
+[ext_resource type="ArrayMesh" path="res://meshes/Spurs.res" id="Spurs"]
+[ext_resource type="ArrayMesh" path="res://meshes/Wayside.res" id="Wayside"]
+[ext_resource type="ArrayMesh" path="res://meshes/WindwardReed.res" id="Windward"]
+
+[ext_resource type="Shader" path="res://landing/canal.gdshader" id="water"]
+[ext_resource type="Shader" path="res://art/dawn_vault.gdshader" id="vault"]
+[ext_resource type="Texture2D" path="res://art/brush.png" id="brush"]
+
+[ext_resource type="Texture2D" path="res://art/shore.png" id="coast"]
+
+[ext_resource type="ArrayMesh" path="res://meshes/Bridges.res" id="bridge"]
+[ext_resource type="ArrayMesh" path="res://meshes/Stream.res" id="stream"]
+[ext_resource type="PackedScene" path="res://Walker.tscn" id="hero"]
+
+[ext_resource type="ArrayMesh" path="res://meshes/Verge.res" id="verge"]
+
+[sub_resource type="CameraAttributesPractical" id="Focus"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 44.0
+dof_blur_far_transition = 108.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 3.4
+dof_blur_near_transition = 2.7
+dof_blur_amount = 0.014
+
+[sub_resource type="ShaderMaterial" id="SkyShader"]
+shader = ExtResource("vault")
+shader_parameter/brush = ExtResource("brush")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyShader")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.698, 0.826, 1.0, 1)
+ambient_light_energy = 0.66
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 0.79
+tonemap_white = 4.2
+ssao_enabled = true
+ssao_radius = 1.85
+ssao_intensity = 1.66
+ssao_power = 1.43
+ssao_detail = 1.0
+glow_enabled = true
+glow_intensity = 0.54
+glow_bloom = 0.012
+adjustment_enabled = true
+adjustment_saturation = 0.975
+adjustment_contrast = 1.047
+
+[sub_resource type="ShaderMaterial" id="Surface"]
+shader = ExtResource("water")
+shader_parameter/coast = ExtResource("coast")
+shader_parameter/brush = ExtResource("brush")
+
+[sub_resource type="PlaneMesh" id="Lake"]
+material = SubResource("Surface")
+size = Vector2(1600, 1250)
+
+[node name="Landing" type="Node3D"]
+script = ExtResource("run")
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Dawn" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-21, -163, 0)
+light_color = Color(1.0, 0.878, 0.695, 1)
+light_energy = 2.45
+shadow_enabled = true
+shadow_bias = 0.031
+shadow_normal_bias = 0.64
+directional_shadow_max_distance = 180.0
+directional_shadow_blend_splits = true
+shadow_blur = 1.25
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(2.1, 30.72, 26.4)
+rotation_degrees = Vector3(-6.82, -0.51, 0)
+attributes = SubResource("Focus")
+fov = 57.0
+near = 0.08
+far = 1450.0
+
+[node name="Lake" type="MeshInstance3D" parent="."]
+layers = 2
+cast_shadow = 0
+mesh = SubResource("Lake")
+
+[node name="ArhatSpire" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ArhatSpire")
+
+[node name="Pinewoods" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Pinewoods")
+
+[node name="Ranges" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Ranges")
+
+[node name="Ridge" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Ridge")
+
+[node name="Sail0" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Sail0")
+
+[node name="Sail1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Sail1")
+
+[node name="Sail2" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Sail2")
+
+[node name="Sail3" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Sail3")
+
+[node name="Sail4" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Sail4")
+
+[node name="SilverGrass" type="MeshInstance3D" parent="."]
+mesh = ExtResource("SilverGrass")
+
+[node name="Spurs" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Spurs")
+
+[node name="Wayside" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Wayside")
+
+[node name="Windward" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Windward")
+
+[node name="Stream" type="MeshInstance3D" parent="."]
+mesh = ExtResource("stream")
+cast_shadow = 0
+
+[node name="Bridges" type="MeshInstance3D" parent="."]
+mesh = ExtResource("bridge")
+
+[node name="Walker" parent="." instance=ExtResource("hero")]
+position = Vector3(0, 21.7, 15)
+
+[node name="Birds" type="Node3D" parent="."]
+
+[node name="Leaves" type="Node3D" parent="."]
+
+[node name="Verge" type="MeshInstance3D" parent="."]
+mesh = ExtResource("verge")

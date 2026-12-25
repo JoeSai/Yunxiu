@@ -1,0 +1,68 @@
+{
+  "people": [
+    {
+      "id": "elder",
+      "name": "茶客 · 松叟",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 1.29,
+      "pixels": 318.0,
+      "foot": 336
+    },
+    {
+      "id": "kitten",
+      "name": "小满与橘猫",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 0.84,
+      "pixels": 318.0,
+      "foot": 336
+    },
+    {
+      "id": "chase",
+      "name": "阿禾与黄狗",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 1.3,
+      "pixels": 318.0,
+      "foot": 344
+    },
+    {
+      "id": "fisher",
+      "name": "渔父 · 老周",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 1.72,
+      "pixels": 318.00000000000006,
+      "foot": 336
+    },
+    {
+      "id": "ducks",
+      "name": "白鸭一家",
+      "cols": 8,
+      "frames": 62,
+      "fps": 12,
+      "metres": 0.42,
+      "pixels": 182.0,
+      "foot": 200,
+      "cuts": [
+        0,
+        136,
+        280,
+        432,
+        768
+      ],
+      "pivots": [
+        68,
+        72,
+        76,
+        119
+      ],
+      "cell_h": 208
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/paint.gdshader" id="1_cdlbs"]
+[ext_resource type="Texture2D" path="res://art/brush.png" id="2_8v3h0"]
+[ext_resource type="Texture2D" path="res://art/bloom.png" id="3_jl4t5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cdlbs")
+shader_parameter/brush = ExtResource("2_8v3h0")
+shader_parameter/stamp = ExtResource("3_jl4t5")
+shader_parameter/style = 6

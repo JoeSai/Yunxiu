@@ -1,0 +1,58 @@
+shader_type spatial;
+render_mode cull_disabled,unshaded,depth_draw_always;
+uniform sampler2D brush : repeat_enable,filter_linear_mipmap;
+uniform sampler2D reflection : filter_linear;
+uniform sampler2D coast : repeat_disable,filter_linear;
+uniform vec3 wake=vec3(0.,25.,0.);
+uniform vec3 flow_track[9];
+uniform vec3 lift_axis[9];
+uniform sampler2D wing_mask : filter_linear, repeat_disable;
+uniform float flight_gain=0.;
+varying vec3 w;
+void vertex(){w=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
+void fragment(){
+ vec2 p=w.xz;
+ vec3 v=w-CAMERA_POSITION_WORLD;
+ float d=length(v);
+ vec3 ray=normalize(v);
+ vec3 a=texture(brush,p*vec2(.011,.061)-vec2(TIME*.006,.008)).rgb;
+ vec3 b=texture(brush,p*vec2(.024,.117)+vec2(TIME*.019,.003)).rgb;
+ vec3 c=texture(brush,p*.003+TIME*.001).rgb;
+ vec2 jitter=(a.rb+b.rr-1.)*vec2(.011,.036);
+ vec2 uv=vec2(SCREEN_UV.x,1.-SCREEN_UV.y)+jitter;
+ vec3 ref=texture(reflection,clamp(uv,vec2(.002),vec2(.998))).rgb;
+ ref=pow(max(ref,vec3(.001)),vec3(2.2));
+ float shore=max(0.,5.-texture(coast,p/512.+.5).r*7.);
+ vec3 lake=mix(vec3(.026,.163,.186),vec3(.067,.315,.285),.67*(1.-smoothstep(.02,3.4,shore))+.24*c.b);
+ lake*=.67+.25*a.r+.15*b.r+.34*c.r;
+ float sun=distance(ray,normalize(vec3(-.25,-.30,-1.)));
+ float grain=texture(brush,p*vec2(.126,.47)+vec2(.034,-.06)*TIME).r;
+ float fleck=.5+.5*sin(p.y*13.+4.2*a.r+TIME*1.73+sin(p.x*1.6+TIME*.91)*.84+b.r*4.);
+ float fire=smoothstep(.571,.735,a.r*.32+b.r*.19+grain*.25+fleck*.24);
+ float path=exp(-abs(ray.x+.226)*17.-abs(ray.y+.279)*3.9);
+ float lines=smoothstep(.678,.755,a.r*.47+b.r*.34+grain*.19);
+ float white=(1.-smoothstep(.021,.34,shore+.28*(b.r-.42)))*.034;
+ vec3 wave=mix(lake,ref,.334+.216*pow(1.+ray.y,4.)) + vec3(.61,.804,.78)*(lines*.48+white);
+ wave+=vec3(1.,.552,.184)*((fire*2.6+.125)*path+exp(-sun*13.)*.38);
+ float radius=distance(w.xz,wake.xz);
+ float ripples=smoothstep(.66,.98,sin(radius*13.-TIME*6.+a.r))*(1.-smoothstep(.28,1.9,radius));
+ wave+=vec3(.34,.52,.49)*ripples*(1.-smoothstep(.0,.34,wake.y));
+ float splash=length((p-vec2(-22.7,-2.9))*vec2(.58,1.));
+ wave+=vec3(.48,.65,.59)*(1.-smoothstep(.4,2.8,splash))*(.5*a.r+.9*grain);
+ float sunbreak=smoothstep(-.52,.43,sin(w.z*.121+.8)+.44*sin(w.x*.195)+.26*cos(w.x*.13+w.z*.06));
+ wave*=mix(vec3(.79,.81,.94),vec3(1.22,1.045,.9),sunbreak);
+ // Reduce the skylight bouncing off water sheltered by the two rows of buildings.
+ float quay=(1.-smoothstep(21.,36.,abs(w.x-36.)))*(1.-smoothstep(4.4,20.,abs(w.z+46.5)));
+ float depth=smoothstep(.0,4.3,abs(w.z+46.5));
+ vec3 quiet=mix(wave,vec3(dot(wave,vec3(.25,.63,.12))),.38);
+ quiet*=vec3(.78,.82,.71)*(1.-.28*depth);
+ wave=mix(wave,quiet,quay);
+ float bank=(1.-smoothstep(19.,39.,abs(w.x-38.)))*(1.-smoothstep(5.,29.,abs(w.z+46.5)));
+ float wake_r=length((p-vec2(24.3,-44.46))*vec2(.67,1.));
+ float scum=smoothstep(.46,.84,.56*grain+.36*fleck+.28*a.r);
+ float rings=smoothstep(.72,.96,sin(wake_r*21.-TIME*4.3+c.r*5.));
+ wave+=vec3(.33,.38,.31)*(rings*.65+.3)*scum*(1.-smoothstep(.2,1.04,wake_r));
+ float lum=dot(wave,vec3(.24,.66,.1));
+ wave=mix(wave,vec3(.72,.85,.77)*lum+vec3(.022,.032,.008),.19+.35*bank);
+ ALBEDO=mix(wave,vec3(.298,.483,.529),smoothstep(95.,331.,d)*.65);
+}
