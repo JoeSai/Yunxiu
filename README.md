@@ -4,11 +4,13 @@
 
 乘鹤穿行于山水之间，或到云汀渡走街过桥、进店问茶。
 
+A Chinese fantasy exploration demo built in Godot. Ride a crane over the lake or explore a riverside village on foot.
+
 **Godot 4.7.2**　·　**HD-2D**　·　**MIT**
 
-[![云岫长歌实况，点击观看有声视频](https://me.ailike.fun/content-assets/products/yunxiu/preview-v11.webp)](https://me.ailike.fun/products/yunxiu)
+[![云岫长歌实况，点击观看有声视频](https://me.ailike.fun/content-assets/products/yunxiu/preview-v11.webp)](https://me.ailike.fun/products/yunxiu?utm_source=github&utm_medium=referral&utm_campaign=yunxiu&utm_content=readme_image)
 
-[有声实况](https://me.ailike.fun/products/yunxiu)　·　[下载工程](https://github.com/JoeSai/Yunxiu/releases/latest)　·　[代码侦探](https://space.bilibili.com/3632316677098199)　·　[知识库](https://me.ailike.fun/)
+[有声实况](https://me.ailike.fun/products/yunxiu?utm_source=github&utm_medium=referral&utm_campaign=yunxiu&utm_content=readme_video)　·　[下载工程](https://github.com/JoeSai/Yunxiu/releases/latest)　·　[代码侦探](https://space.bilibili.com/3632316677098199)　·　[知识库](https://me.ailike.fun/?utm_source=github&utm_medium=referral&utm_campaign=yunxiu&utm_content=readme_home)
 
 </div>
 
